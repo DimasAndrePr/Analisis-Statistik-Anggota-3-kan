@@ -1,0 +1,73 @@
+HASIL ANALISIS STATISTIK INFERENSIAL
+TOPIK 02: PENGARUH B-TREE INDEX TERHADAP LATENSI QUERY
+
+SUMBER DATA
+Workbook: UAS_Statistik_Kelompok3_Topik02_Final.xlsx
+Sheet: Data_Mentah
+Jumlah pasangan: 30
+Alpha: 0.05
+
+DEFINISI SELISIH DAN HIPOTESIS
+Selisih d = Tanpa_Index_ms - Dengan_BTree_Index_ms
+H0: mean(d) <= 0
+H1: mean(d) > 0
+Arah pengujian: satu arah kanan (right-tailed)
+
+RINGKASAN DATA BERPASANGAN
+Mean tanpa index: 14.33600000 ms
+Mean dengan B-Tree Index: 0.04062000 ms
+Mean selisih: 14.29538000 ms
+Median selisih: 13.12930000 ms
+SD selisih: 3.94032264 ms
+Minimum selisih: 11.07550000 ms
+Maksimum selisih: 30.72180000 ms
+Skewness sampel selisih: 2.84916328
+Bowley skewness: 0.25457793
+Q1 selisih: 12.19557500 ms
+Q3 selisih: 14.70080000 ms
+IQR selisih: 2.50522500 ms
+Batas bawah outlier IQR: 8.43773750 ms
+Batas atas outlier IQR: 18.45863750 ms
+Jumlah kandidat outlier: 4
+Run kandidat outlier: [2, 3, 7, 30]
+Jumlah selisih positif/nol/negatif: 30/0/0
+Penurunan latensi berdasarkan rasio mean: 99.716657%
+Speedup berdasarkan rasio mean: 352.929591 kali
+
+UJI NORMALITAS SHAPIRO-WILK (PADA SELISIH PASANGAN)
+Statistik W: 0.6871688699
+P-value: 1.020459937e-06
+Kesimpulan: Distribusi selisih menyimpang dari normalitas pada alpha 0.05.
+
+UJI UTAMA SEMENTARA: ONE-TAILED PAIRED T-TEST
+t-hitung: 19.87122071
+t-kritis satu arah kanan: 1.699127027
+df: 29
+p-value satu arah: 9.779109239e-19
+Keputusan: H0 ditolak
+Aturan t-hitung > t-kritis terpenuhi: True
+
+UJI PEMBANDING: WILCOXON SIGNED-RANK
+Statistik W+: 465
+p-value satu arah: 9.313225746e-10
+Metode perhitungan: exact
+Ada ties pada nilai absolut selisih: False
+Ada selisih nol: False
+Keputusan: Signifikan
+
+EFFECT SIZE DAN CI 95% MEAN DIFFERENCE
+Cohen's dz: 3.627971942
+Standard Error: 0.7194011988 ms
+t-kritis CI dua arah: 2.045229642
+Margin of Error: 1.471340656 ms
+CI 95% batas bawah: 12.82403934 ms
+CI 95% batas atas: 15.76672066 ms
+
+CATATAN METODOLOGIS
+1. Paired t-test dipertahankan sebagai uji utama sementara sesuai petunjuk khusus Topik 02.
+2. Shapiro-Wilk menunjukkan penyimpangan normalitas selisih; hasil t-test perlu ditafsirkan hati-hati.
+3. Wilcoxon merupakan uji pembanding dan bukan uji yang bebas asumsi.
+4. Distribusi selisih sangat perlu diperiksa dari sisi kemencengan dan simetri sebelum menafsirkan Wilcoxon sebagai uji lokasi.
+5. Cohen's dz dan CI 95% di atas merupakan ukuran berbasis mean difference/Paired t-test.
+6. Tidak ada outlier yang dihapus otomatis. Kandidat outlier perlu ditelusuri berdasarkan catatan eksperimen.
+7. Kesimpulan dibatasi pada dataset, DBMS, query, perangkat, dan prosedur pengujian yang digunakan.
